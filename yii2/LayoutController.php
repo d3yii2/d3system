@@ -50,6 +50,9 @@ class LayoutController extends Controller
         if (isset(Yii::$app->widget)) {
             $this->widget = Yii::$app->widget;
         }
+        if ($this->module->layout) {
+            $this->layout = $this->module->layout;
+        }
     }
     
     /**
