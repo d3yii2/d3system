@@ -84,6 +84,9 @@ class D3EditableAction extends Action
             return $this->cannotUpdate();
         }
         unset($requestPost['hasEditable']);
+        if (!$requestPost) {
+            return $this->cannotUpdate();
+        }
 
         /**
          * @var ActiveRecord $model
@@ -123,7 +126,7 @@ class D3EditableAction extends Action
                     $output[$name] = $model->$name;
                 }
                 if ($this->outPreProcess && is_callable($this->outPreProcess, true)) {
-                    $output = call_user_func($this->outPreProcess, $model, $output, $name);
+                    $output = call_user_func($this->outPreProcess, $model, $output, array_key_last($requestPost));
                 }
                 if(count($output) === 1){
                     $output = array_values($output)[0];
