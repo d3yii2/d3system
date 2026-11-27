@@ -47,6 +47,7 @@ class LayoutController extends Controller
 
     public function init()
     {
+        parent::init();
         if (isset(Yii::$app->widget)) {
             $this->widget = Yii::$app->widget;
         }
