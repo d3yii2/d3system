@@ -119,6 +119,15 @@ Usage:
 
 ```
 
+### BaseUrl
+Base class for module URL classes. The URL class keeps the controller's access rules
+(`XxxUrl::accessRules()` used in `AccessControl`) and returns a route only if the current
+user is allowed to open it, otherwise `null`. See [doc/BaseUrl.md](doc/BaseUrl.md).
+
+```php
+$url = (new ProductUrl())->urlView($id); // null if no access
+```
+
 ### Compnent commands <a id='compnentCommands'></a>
 
 d3system must be defined as module in console config
