@@ -10,6 +10,7 @@ use eaBlankonThema\widget\ThButton;
 use eaBlankonThema\widget\ThButtonDropDown;
 use Exception;
 use Yii;
+use yii\helpers\Url;
 use yii\web\AssetBundle;
 use yii\web\View;
 
@@ -165,7 +166,8 @@ class D3SystemView extends View
     {
         $this->exportButtonList[] = [
             'label' => $label,
-            'url' => $url
+            'url' => false,
+            'htmlOptions' => ['class' => 'thgv-export-btn', 'data-action' => 'DownloadExcel'],
         ];
     }
 
